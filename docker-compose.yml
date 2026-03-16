@@ -18,6 +18,8 @@ services:
   backend:
     build: ./ged-backend
     container_name: ged-backend
+    volumes:
+    - ./storage:/app/storage
     restart: always
     ports:
       - "8085:8085"
