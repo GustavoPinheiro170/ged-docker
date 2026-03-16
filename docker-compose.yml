@@ -7,16 +7,16 @@ services:
     container_name: ged-postgres
     restart: always
     environment:
-      POSTGRES_DB: ged
+      POSTGRES_DB: postgres
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: admin
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
   backend:
-    build: ./backend
+    build: ./ged-backend
     container_name: ged-backend
     restart: always
     ports:
@@ -24,12 +24,13 @@ services:
     depends_on:
       - postgres
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ged
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/postgres
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_DATASOURCE_PASSWORD: admin
 
   frontend:
-    build: ./frontend
+    build: ./ged-frontend
     container_name: ged-frontend
     restart: always
     ports:

@@ -31,15 +31,15 @@ Todos os serviços são executados em containers Docker e se comunicam através 
 # Estrutura do Projeto
 
 ```
-ged-infra
+ged-docker
 │
 ├── docker-compose.yml
 │
-├── backend
+├── ged-backend
 │   ├── Dockerfile
 │   └── (projeto Spring Boot)
 │
-└── frontend
+└── ged-frontend
     ├── Dockerfile
     └── (projeto Angular)
 ```
